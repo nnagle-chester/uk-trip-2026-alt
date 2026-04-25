@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#F7F4EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="UK Trip">
+<title>UK Trip · Lisa &amp; Noah · May 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --cream: #F7F4EE;
+    --paper: #FAF8F3;
+    --ink: #1C1C1C;
+    --muted: #6B6560;
+    --soft: #94908A;
+    --accent: #B85C2C;
+    --accent-dark: #8E4520;
+    --accent-light: #F2E8E0;
+    --gold: #C9A84C;
+    --border: #E2DDD6;
+    --border-soft: #EFEAE2;
+    --green: #3B5E45;
+    --green-light: #EBF0EC;
+    --blue: #2A4A7A;
+    --blue-light: #E8EFF8;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.06);
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--cream); color: var(--ink);
+    font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(247, 244, 238, 0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+    padding-top: env(safe-area-inset-top);
+  }
+  .topbar-inner {
+    max-width: 920px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px;
+  }
+  .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 500; color: var(--ink);
+  }
+  .brand em { color: var(--accent); font-style: italic; }
+  .menu-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid var(--border);
+    border-radius: 999px; padding: 8px 14px;
+    font-size: 13px; color: var(--ink); font-weight: 500;
+    cursor: pointer; font-family: inherit;
+  }
+  .menu-btn-icon { display: flex; flex-direction: column; gap: 3px; }
+  .menu-btn-icon span { display: block; width: 14px; height: 1.5px; background: var(--ink); border-radius: 2px; }
+
+  .menu-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(28,28,28,0.4); backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+  .menu-panel {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 201;
+    width: 88%; max-width: 360px; background: var(--cream);
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+    display: flex; flex-direction: column;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .menu-panel.open { transform: translateX(0); }
+  .menu-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 24px; border-bottom: 1px solid var(--border-soft);
+  }
+  .menu-title { font-family: 'Playfair Display', serif; font-size: 20px; }
+  .menu-close {
+    background: none; border: none; font-size: 24px; color: var(--muted);
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; cursor: pointer; font-family: inherit;
+  }
+  .menu-close:active { background: var(--border-soft); }
+  .menu-list { flex: 1; overflow-y: auto; padding: 8px 0; }
+  .menu-list a {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 24px;
+    text-decoration: none; color: var(--ink);
+    font-size: 16px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .menu-list a:active { background: var(--border-soft); }
+  .menu-list a span:last-child { color: var(--soft); font-size: 18px; }
+
+  .page { max-width: 920px; margin: 0 auto; padding: 28px 20px 100px; }
+  @media (min-width: 700px) { .page { padding: 48px 40px 120px; } }
+
+  .header {
+    margin-bottom: 28px; padding-bottom: 24px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  @media (min-width: 700px) { .header { margin-bottom: 40px; padding-bottom: 36px; } }
+  .header-eyebrow {
+    font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent);
+    font-weight: 500; margin-bottom: 14px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 9vw, 54px);
+    font-weight: 400; line-height: 1.05;
+    margin-bottom: 14px; letter-spacing: -0.01em;
+  }
+  .header h1 em { font-style: italic; color: var(--accent); }
+  .header-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .meta-pill {
+    background: white; border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 14px;
+    font-size: 12px; color: var(--muted);
+  }
+  .meta-pill strong { color: var(--ink); font-weight: 500; }
+
+  .decisions {
+    background: white;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--warn);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+  }
+  .decisions-title {
+    font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--warn);
+    font-weight: 600; margin-bottom: 10px;
+  }
+  .decisions ul { list-style: none; }
+  .decisions li {
+    font-size: 14px; padding: 5px 0;
+    display: flex; gap: 8px; line-height: 1.5;
+  }
+  .decisions li::before { content: '→'; color: var(--warn); flex-shrink: 0; font-weight: 600; }
+
+  .section { margin-bottom: 44px; scroll-margin-top: 80px; }
+  @media (min-width: 700px) { .section { margin-bottom: 56px; } }
+  .section-label {
+    font-size: 10px; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--gold);
+    font-weight: 600; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section h2 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; margin-bottom: 4px; }
+  .section-sub { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .section h3 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 500; margin: 20px 0 10px; }
+
+  .phase-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px; padding: 16px 20px;
+    border-radius: 14px; border: 1px solid var(--border);
+    background: white;
+  }
+  .phase-icon {
+    font-size: 24px; flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--accent-light);
+  }
+  .phase-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 500; }
+  .phase-dates { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .phase-header.cotswolds { border-left: 4px solid var(--green); }
+  .phase-header.cotswolds .phase-icon { background: var(--green-light); }
+  .phase-header.dorset { border-left: 4px solid var(--blue); }
+  .phase-header.dorset .phase-icon { background: var(--blue-light); }
+  .phase-header.london { border-left: 4px solid var(--accent); }
+  .phase-header.flights { border-left: 4px solid var(--gold); }
+  .phase-header.flights .phase-icon { background: #FAF1D9; }
+
+  .table-wrap {
+    background: white; border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; margin-bottom: 12px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+  th {
+    background: var(--paper); font-weight: 600; font-size: 10px;
+    color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  tr:last-child td { border-bottom: none; }
+  td.num { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+  .row-best { background: var(--green-light); }
+  .row-best td:first-child::before { content: '★ '; color: var(--green); font-weight: 600; }
+
+  .day {
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; margin-bottom: 12px;
+  }
+  .day-toggle {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px; cursor: pointer;
+    background: white; width: 100%; border: none;
+    text-align: left; font-family: inherit; color: inherit;
+  }
+  .day-toggle:active { background: var(--paper); }
+  .day-num-wrap {
+    flex-shrink: 0; width: 48px; height: 48px;
+    border-radius: 50%; background: var(--accent-light);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .day-num { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 500; color: var(--accent); line-height: 1; }
+  .day-num-tiny { font-size: 9px; color: var(--accent); letter-spacing: 0.08em; margin-top: 1px; }
+  .day-info { flex: 1; min-width: 0; }
+  .day-date { font-size: 11px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+  .day-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 500; line-height: 1.3; }
+  .day-meta-tag { font-family: var(--mono); font-size: 11px; color: var(--muted); flex-shrink: 0; text-align: right; }
+  .day-chevron { color: var(--soft); font-size: 12px; transition: transform 0.2s; flex-shrink: 0; margin-left: 4px; }
+  details[open] .day-chevron { transform: rotate(180deg); }
+  .day-body { padding: 14px 18px 18px; border-top: 1px solid var(--border-soft); }
+  details:not([open]) .day-body { display: none; }
+
+  .items { display: flex; flex-direction: column; }
+  .item {
+    display: grid; grid-template-columns: 70px 1fr; gap: 14px;
+    padding: 8px 0; border-bottom: 1px solid var(--border-soft); font-size: 14px;
+  }
+  .item:last-child { border-bottom: none; }
+  .item-label { font-family: var(--mono); color: var(--muted); font-size: 11px; padding-top: 2px; }
+  .item-content { color: var(--ink); line-height: 1.5; }
+  .item-content strong { font-weight: 500; }
+  .item-detail { color: var(--muted); font-size: 12px; margin-top: 3px; line-height: 1.5; }
+
+  .tag {
+    display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 999px;
+    font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+    margin-left: 4px; vertical-align: middle; white-space: nowrap;
+  }
+  .tag-warn { background: var(--warn-bg); color: var(--warn); }
+  .tag-info { background: var(--accent-light); color: var(--accent); }
+  .tag-ok { background: var(--green-light); color: var(--green); }
+
+  .hotel-card {
+    background: var(--paper); border: 1px solid var(--border-soft);
+    border-radius: 12px; padding: 14px 16px; margin-top: 14px;
+  }
+  .hotel-name {
+    font-weight: 500; font-size: 14px;
+    display: flex; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 4px;
+  }
+  .hotel-price { font-family: 'Playfair Display', serif; color: var(--accent); font-weight: 500; }
+  .hotel-addr { font-size: 12px; color: var(--muted); margin-bottom: 6px; line-height: 1.4; }
+  .hotel-meta {
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .hotel-meta a {
+    background: white; border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 12px;
+    font-size: 11px; color: var(--ink);
+    text-decoration: none; font-weight: 500;
+  }
+  .hotel-meta a:active { background: var(--border-soft); }
+
+  .flight-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 18px; margin-bottom: 10px;
+  }
+  .flight-route { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .flight-code { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; letter-spacing: 0.02em; }
+  .flight-arrow { color: var(--gold); font-size: 18px; }
+  .flight-divider { flex: 1; height: 0; border-top: 1px dashed var(--border); }
+  .flight-pax { font-size: 13px; font-weight: 500; }
+  .flight-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .flight-conf {
+    display: inline-block; margin-top: 8px;
+    font-size: 10px; font-family: var(--mono);
+    background: var(--paper); padding: 3px 8px; border-radius: 4px;
+    color: var(--muted); letter-spacing: 0.04em;
+  }
+
+  .hotel-option {
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 12px;
+    border-left-width: 4px;
+  }
+  .hotel-option.a { border-left-color: var(--accent); }
+  .hotel-option.b { border-left-color: var(--blue); }
+  .hotel-opt-tag {
+    display: inline-block; font-size: 10px; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 600;
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .hotel-option.a .hotel-opt-tag { background: var(--accent-light); color: var(--accent); }
+  .hotel-option.b .hotel-opt-tag { background: var(--blue-light); color: var(--blue); }
+  .hotel-opt-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 500; line-height: 1.25; margin-bottom: 6px; }
+  .hotel-opt-detail { font-size: 12px; color: var(--muted); margin-bottom: 4px; line-height: 1.5; }
+  .hotel-opt-pricing {
+    display: flex; align-items: baseline; gap: 8px;
+    margin-top: 10px; padding-top: 10px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .hotel-opt-price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 500; }
+  .hotel-opt-price-sub { font-size: 12px; color: var(--muted); }
+  .hotel-option.a .hotel-opt-price { color: var(--accent); }
+  .hotel-option.b .hotel-opt-price { color: var(--blue); }
+
+  .info-box {
+    background: var(--paper); border: 1px solid var(--border-soft);
+    border-radius: 12px; padding: 14px 16px;
+    font-size: 13px; color: var(--ink);
+    line-height: 1.6; margin-top: 10px;
+  }
+  .info-box.warn { background: var(--warn-bg); border-color: #FCD34D; color: #78350F; }
+  .info-box strong { font-weight: 600; }
+
+  .show-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 18px; position: relative;
+  }
+  .show-card.pick { border-color: var(--accent); }
+  .show-badge {
+    position: absolute; top: -10px; left: 16px;
+    background: var(--accent); color: white;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; font-weight: 600;
+  }
+  .show-type { font-size: 10px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+  .show-card h3 { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 500; margin: 0 0 6px; }
+  .show-card p { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
+  .show-meta { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+  .show-link {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; color: var(--accent);
+    text-decoration: none; font-weight: 500;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+  .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 600px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 850px) { .grid-3 { grid-template-columns: 1fr 1fr 1fr; } }
+
+  .check-list {
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+  }
+  .check-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 14px; cursor: pointer;
+    user-select: none; -webkit-user-select: none;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item:active { background: var(--paper); }
+  .check-item.done { color: var(--soft); text-decoration: line-through; }
+  .check-box {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border: 1.5px solid var(--border); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; transition: all 0.15s;
+  }
+  .check-box.done { background: var(--green); border-color: var(--green); color: white; }
+  .check-box.urgent { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .check-priority {
+    font-size: 9px; padding: 2px 8px; border-radius: 999px;
+    background: var(--accent-light); color: var(--accent);
+    font-weight: 600; margin-left: auto; flex-shrink: 0;
+    letter-spacing: 0.08em;
+  }
+
+  .contact-card { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .contact-card h4 {
+    font-size: 14px; font-weight: 500; margin-bottom: 4px;
+    display: flex; justify-content: space-between; gap: 10px;
+  }
+  .contact-card-when { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+  .contact-card p { font-size: 12px; color: var(--muted); line-height: 1.55; }
+  .contact-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .contact-btn {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--paper); border: 1px solid var(--border);
+    border-radius: 999px; padding: 6px 12px;
+    font-size: 12px; color: var(--ink);
+    text-decoration: none; font-weight: 500;
+  }
+  .contact-btn:active { background: var(--accent-light); }
+  .contact-btn.urgent { background: var(--accent); color: white; border-color: var(--accent); }
+  .contact-btn.urgent:active { background: var(--accent-dark); }
+
+  .tips-box {
+    background: var(--green-light); border: 1px solid #C5D8C9;
+    border-radius: 14px; padding: 20px 22px;
+  }
+  .tips-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; color: var(--green);
+    margin: 0 0 12px; font-weight: 500;
+  }
+  .tips-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .tips-list li {
+    font-size: 13px; color: #2F4D38;
+    display: flex; gap: 10px; align-items: flex-start; line-height: 1.55;
+  }
+  .tips-list li::before { content: '→'; color: var(--gold); font-weight: 600; flex-shrink: 0; margin-top: 1px; }
+
+  .scroll-top {
+    position: fixed; bottom: calc(20px + env(safe-area-inset-bottom));
+    right: 20px; z-index: 90;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--ink); color: white;
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; box-shadow: var(--shadow-md);
+    opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: auto; }
+  .scroll-top:active { background: var(--accent); }
+
+  .footer {
+    margin-top: 48px; padding-top: 24px;
+    border-top: 1px solid var(--border-soft);
+    text-align: center; font-size: 12px; color: var(--muted);
+  }
+
+  @media print {
+    .topbar, .menu-overlay, .menu-panel, .scroll-top { display: none !important; }
+    body { background: white; }
+    .day { break-inside: avoid; }
+    details:not([open]) > .day-body { display: block !important; }
+    .day-chevron { display: none; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">UK Trip · <em>Lisa &amp; Noah</em></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+      <span class="menu-btn-icon"><span></span><span></span><span></span></span>
+      Menu
+    </button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+<aside class="menu-panel" id="menuPanel" role="dialog" aria-label="Navigation">
+  <div class="menu-header">
+    <div class="menu-title">Sections</div>
+    <button class="menu-close" id="menuClose" aria-label="Close menu">×</button>
+  </div>
+  <nav class="menu-list">
+    <a href="#decisions"><span>Open decisions</span><span>›</span></a>
+    <a href="#flights"><span>Flights</span><span>›</span></a>
+    <a href="#transit"><span>Transit options</span><span>›</span></a>
+    <a href="#cotswolds"><span>Cotswolds</span><span>›</span></a>
+    <a href="#dorset"><span>Dorset</span><span>›</span></a>
+    <a href="#london"><span>London</span><span>›</span></a>
+    <a href="#shows"><span>West End shows</span><span>›</span></a>
+    <a href="#cost"><span>Cost tracking</span><span>›</span></a>
+    <a href="#todo"><span>Pre-trip checklist</span><span>›</span></a>
+    <a href="#contacts"><span>Contacts</span><span>›</span></a>
+    <a href="#tips"><span>Practical info</span><span>›</span></a>
+  </nav>
+</aside>
+
+<div class="page">
+
+  <div class="header">
+    <div class="header-eyebrow">May 7 – 20, 2026 · 15 days</div>
+    <h1>UK Trip,<br><em>at a glance.</em></h1>
+    <div class="header-meta">
+      <span class="meta-pill">🚴 <strong>Cotswolds</strong> · May 9–13</span>
+      <span class="meta-pill">🌊 <strong>Dorset</strong> · May 13–14</span>
+      <span class="meta-pill">🏙️ <strong>London</strong> · May 14–18</span>
+      <span class="meta-pill">✈️ <strong>Return LHR</strong> · May 18, 12:05pm</span>
+    </div>
+  </div>
+
+  <div class="decisions" id="decisions">
+    <div class="decisions-title">⚠ Open decisions &amp; urgent items</div>
+    <ul>
+      <li>Cancel one London hotel (Hoxton £982 vs Riu $1,612 USD) — see <a href="#london" style="color: var(--warn);">London section</a></li>
+      <li>Apply for UK ETA — required for entry, both travelers</li>
+      <li>Book Westminster Abbey, Churchill War Rooms, &amp; West End show in advance</li>
+      <li>Book Stroud → Dorchester train (May 14) and Dorchester → London train (May 15)</li>
+      <li>Pick Heathrow → Cotswolds option for May 9</li>
+    </ul>
+  </div>
+
+  <section class="section" id="flights">
+    <div class="section-label">Flights</div>
+    <div class="phase-header flights">
+      <div class="phase-icon">✈️</div>
+      <div>
+        <div class="phase-title">Getting there &amp; back</div>
+        <div class="phase-dates">YYC → YYZ → LHR (May 7–8) · LHR → YYZ → YYC (May 18–19)</div>
+      </div>
+    </div>
+
+    <div class="flight-card">
+      <div class="flight-route">
+        <div class="flight-code">YYC</div><div class="flight-arrow">→</div><div class="flight-code">YYZ</div>
+        <div class="flight-divider"></div>
+      </div>
+      <div class="flight-pax">WestJet WS644 · Lisa</div>
+      <div class="flight-detail">Thu May 7 · Dep 4:50pm · Arr 10:45pm</div>
+      <div class="flight-conf">JMJLCG</div>
+    </div>
+
+    <div class="flight-card">
+      <div class="flight-route">
+        <div class="flight-code">YYZ</div><div class="flight-arrow">→</div><div class="flight-code">LHR</div>
+        <div class="flight-divider"></div>
+      </div>
+      <div class="flight-pax">Noah &amp; Lisa</div>
+      <div class="flight-detail">Fri May 8 dep 6:30pm · Arr Sat May 9 at 6:56am</div>
+    </div>
+
+    <div class="flight-card">
+      <div class="flight-route">
+        <div class="flight-code">LHR</div><div class="flight-arrow">→</div><div class="flight-code">YYZ</div>
+        <div class="flight-divider"></div>
+      </div>
+      <div class="flight-pax">Noah &amp; Lisa</div>
+      <div class="flight-detail">Mon May 18 · Dep 12:05pm · Arr 2:55pm</div>
+    </div>
+
+    <div class="flight-card">
+      <div class="flight-route">
+        <div class="flight-code">YYZ</div><div class="flight-arrow">→</div><div class="flight-code">YYC</div>
+        <div class="flight-divider"></div>
+      </div>
+      <div class="flight-pax">WestJet WS633 · Lisa</div>
+      <div class="flight-detail">Tue May 19 · Dep 9:00am · Arr 11:20am</div>
+    </div>
+  </section>
+
+  <section class="section" id="transit">
+    <div class="section-label">Transit decisions</div>
+
+    <h3>Heathrow → Cotswolds (Sat May 9 morning)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Route</th><th>Time</th><th>Cost</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr class="row-best">
+            <td>LHR → Paddington (Heathrow Express) → Kemble → Taxi</td>
+            <td class="num">~3h 15m</td>
+            <td class="num">£35–55pp</td>
+            <td>Fastest. Express 15min, train ~1h 20m, taxi ~£12. AV can pre-book taxi.</td>
+          </tr>
+          <tr>
+            <td>LHR → Paddington (Elizabeth line) → Kemble → Taxi</td>
+            <td class="num">~3h 35m</td>
+            <td class="num">£25–40pp</td>
+            <td>Cheaper. Elizabeth line ~30min vs Express 15min.</td>
+          </tr>
+          <tr>
+            <td>National Express coach → Cirencester → Taxi</td>
+            <td class="num">~3h 30m</td>
+            <td class="num">£25–35pp</td>
+            <td>Fewer transfers, easier with luggage. Coach takes ~2h 45m.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Stroud → Dorchester (Wed May 14)</h3>
+    <div class="info-box">
+      <strong>Train:</strong> Stroud → Swindon → Westbury → Dorchester · ~3h 30m · requires changes<br>
+      <strong>Cost:</strong> ~£40–70pp · <strong>Pickup:</strong> Rufus from Dorchester station<br>
+      <strong>Book:</strong> GWR or trainline.com — book early for cheaper advance fares
+    </div>
+
+    <h3>Dorchester → London Waterloo (Thu May 15)</h3>
+    <div class="info-box">
+      <strong>Operator:</strong> South Western Railway · Dorchester South → London Waterloo<br>
+      <strong>Time:</strong> ~2h 30m direct · <strong>Cost:</strong> £20–55pp (advance vs walk-up)
+    </div>
+
+    <h3>Central London → Heathrow (Mon May 18, flight 12:05pm)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Option</th><th>Time</th><th>Cost</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr class="row-best">
+            <td>Heathrow Express (from Paddington)</td>
+            <td class="num">15 min</td>
+            <td class="num">£10–25pp</td>
+            <td>Fastest · £10 if booked 45+ days advance</td>
+          </tr>
+          <tr>
+            <td>Elizabeth line</td>
+            <td class="num">~30 min</td>
+            <td class="num">£12.80pp</td>
+            <td>Best balance · connects multiple central stations</td>
+          </tr>
+          <tr>
+            <td>Piccadilly line (Tube)</td>
+            <td class="num">~50 min</td>
+            <td class="num">£3–6pp</td>
+            <td>Cheapest · crowded with luggage</td>
+          </tr>
+          <tr>
+            <td>Black cab</td>
+            <td class="num">45–75 min</td>
+            <td class="num">£60–80</td>
+            <td>Door to door · traffic risk on M4</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-box warn">
+      <strong>Departure timing:</strong> For 12:05pm flight, leave hotel by 8:30am. Allow 3hrs for international check-in. Heathrow Express from Paddington recommended.
+    </div>
+  </section>
+
+  <section class="section" id="cotswolds">
+    <div class="section-label">Part 1 · Cotswolds</div>
+    <div class="phase-header cotswolds">
+      <div class="phase-icon">🚴</div>
+      <div>
+        <div class="phase-title">Adventure Velo Cycling Tour</div>
+        <div class="phase-dates">May 9 (arrival) · 4-day self-guided · 106 km total</div>
+      </div>
+    </div>
+    <p class="section-sub">Bikes, helmets, panniers, GPX nav, and luggage transfers provided. Drop bags at reception by 9am each day.</p>
+
+    <details class="day" data-date="2026-05-09" open>
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">9</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Saturday · Pre-night</div>
+          <div class="day-title">Arrival to Cotswolds</div>
+        </div>
+        <div class="day-meta-tag">De Vere</div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">6:56am</div><div class="item-content">Land at LHR · clear customs</div></div>
+          <div class="item"><div class="item-label">Travel</div><div class="item-content">See <a href="#transit" style="color: var(--accent);">Transit options</a> for routes</div></div>
+          <div class="item"><div class="item-label">3:00pm</div><div class="item-content">Hotel check-in available</div></div>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-name">
+            <span>De Vere Cotswold Water Park</span>
+            <span class="hotel-price">B&amp;B · twin</span>
+          </div>
+          <div class="hotel-addr">Lake 6, 17 Spine Road East, Cirencester GL7 5FP</div>
+          <div class="hotel-meta">
+            <a href="https://maps.google.com/?q=De+Vere+Cotswold+Water+Park+GL7+5FP" target="_blank">📍 Map</a>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day" data-date="2026-05-10">
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">10</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Sunday · Day 1</div>
+          <div class="day-title">Water Park → Bibury</div>
+        </div>
+        <div class="day-meta-tag">23.5 km<br>137m</div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">AM</div><div class="item-content">AV team meets at hotel · bike fit, GPX setup, luggage transfer</div></div>
+          <div class="item"><div class="item-label">5.6 km</div><div class="item-content">Ampney Crucis</div></div>
+          <div class="item"><div class="item-label">14.9 km</div><div class="item-content"><strong>Fairford</strong> (lunch stop)<div class="item-detail">Lynwoods Coffee · Coffee Post · Bull Hotel · St Mary's (28 medieval stained glass)</div></div></div>
+          <div class="item"><div class="item-label">18.9 km</div><div class="item-content">Quenington · 15th-c Knights Hospitallers gatehouse</div></div>
+          <div class="item"><div class="item-label">20.6 km</div><div class="item-content">Coln St Aldwyns · New Inn pub · Coln Stores cafe</div></div>
+          <div class="item"><div class="item-label">24.4 km</div><div class="item-content"><strong>Bibury</strong> (finish)<div class="item-detail">Arlington Row · Trout Farm · Twig Coffee Shop · St Mary's Church</div></div></div>
+          <div class="item"><div class="item-label">⚠</div><div class="item-content"><span class="tag tag-warn">Mud</span> Ampney Crucis to Ampney St Mary · farm road</div></div>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-name">
+            <span>The Swan Hotel</span>
+            <span class="hotel-price">B&amp;B · twin</span>
+          </div>
+          <div class="hotel-addr">Bibury, Nr Cirencester GL7 5NW · secure bike storage</div>
+          <div class="hotel-meta">
+            <a href="tel:+441285740695">📞 01285 740695</a>
+            <a href="https://maps.google.com/?q=The+Swan+Hotel+Bibury+GL7+5NW" target="_blank">📍 Map</a>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day" data-date="2026-05-11">
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">11</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Monday · Day 2</div>
+          <div class="day-title">Bibury → Frampton Mansell</div>
+        </div>
+        <div class="day-meta-tag">26.5 km<br>320m</div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">9:00am</div><div class="item-content">Bags at reception</div></div>
+          <div class="item"><div class="item-label">3.3 km</div><div class="item-content">Winson</div></div>
+          <div class="item"><div class="item-label">6.5 km</div><div class="item-content"><strong>Fosse Cross</strong> · The Stump (pizza, refuel) <span class="tag tag-warn">Cross fast road carefully</span></div></div>
+          <div class="item"><div class="item-label">12.2 km</div><div class="item-content"><strong>North Cerney</strong> · Bathurst Arms (riverside garden)</div></div>
+          <div class="item"><div class="item-label">12.3 km</div><div class="item-content">Cerney Gardens (honesty box, tea rooms)</div></div>
+          <div class="item"><div class="item-label">14 km</div><div class="item-content">Bagendon</div></div>
+          <div class="item"><div class="item-label">16 km</div><div class="item-content">Fire &amp; Flow Coffee (specialty roastery)</div></div>
+          <div class="item"><div class="item-label">24 km</div><div class="item-content"><strong>Sapperton</strong> · The Bell pub · St Kenelm's Church</div></div>
+          <div class="item"><div class="item-label">26.8 km</div><div class="item-content"><strong>Frampton Mansell</strong> (finish)</div></div>
+          <div class="item"><div class="item-label">⚠</div><div class="item-content"><span class="tag tag-warn">Pothole zone</span> Calmsden &amp; Bagendon · long descent into N Cerney</div></div>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-name">
+            <span>The Crown Inn</span>
+            <span class="hotel-price">B&amp;B · twin</span>
+          </div>
+          <div class="hotel-addr">Frampton Mansell, Stroud GL6 8JG · secure bike storage</div>
+          <div class="hotel-meta">
+            <a href="tel:+441285760601">📞 01285 760601</a>
+            <a href="https://maps.google.com/?q=Crown+Inn+Frampton+Mansell+GL6+8JG" target="_blank">📍 Map</a>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day" data-date="2026-05-12">
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">12</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Tuesday · Day 3</div>
+          <div class="day-title">Frampton Mansell → Shipton Moyne</div>
+        </div>
+        <div class="day-meta-tag">25.4 km<br>121m</div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">9:00am</div><div class="item-content">Bags at reception</div></div>
+          <div class="item"><div class="item-label">~1 km</div><div class="item-content">Jolly Nice Farm Shop · grab snacks for the road</div></div>
+          <div class="item"><div class="item-label">5.6 km</div><div class="item-content">Cherington</div></div>
+          <div class="item"><div class="item-label">11.6 km</div><div class="item-content"><strong>Tetbury</strong> (highlight)<div class="item-detail">1655 Market House · antique shops · Police Museum (free, 9–3 weekdays) · Goods Shed café · St Mary's · near Highgrove</div></div></div>
+          <div class="item"><div class="item-label">18.3 km</div><div class="item-content">Hookshouse Pottery · est 1975, kilns viewable</div></div>
+          <div class="item"><div class="item-label">19.4 km</div><div class="item-content"><strong>Westonbirt Arboretum</strong> · 2,500 species · Treetop Walkway · entry on day · bike racks outside</div></div>
+          <div class="item"><div class="item-label">Finish</div><div class="item-content"><strong>Shipton Moyne</strong></div></div>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-name">
+            <span>The Cat &amp; Custard Pot</span>
+            <span class="hotel-price">B&amp;B · twin</span>
+          </div>
+          <div class="hotel-addr">The Street, Shipton Moyne, Tetbury GL8 8PN · secure bike storage</div>
+          <div class="hotel-meta">
+            <a href="tel:+441666880249">📞 01666 880249</a>
+            <a href="https://maps.google.com/?q=Cat+and+Custard+Pot+Shipton+Moyne+GL8+8PN" target="_blank">📍 Map</a>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day" data-date="2026-05-13">
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">13</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Wednesday · Final ride</div>
+          <div class="day-title">Shipton Moyne → Cirencester</div>
+        </div>
+        <div class="day-meta-tag">31 km<br>144m</div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">4.6 km</div><div class="item-content"><strong>Malmesbury</strong> · 12th-c Abbey · Athelstan Museum · River Avon walk<div class="item-detail">Lunch: Birdcage pizza · Summer Café · independent shops</div></div></div>
+          <div class="item"><div class="item-label">9 km</div><div class="item-content">Charlton · Horse and Groom pub</div></div>
+          <div class="item"><div class="item-label">11.5 km</div><div class="item-content">Hankerton</div></div>
+          <div class="item"><div class="item-label">16.4 km</div><div class="item-content">Oaksey · Wheatsheaf pub · village shop</div></div>
+          <div class="item"><div class="item-label">21 km</div><div class="item-content"><strong>Cotswold Water Park · Lake 32</strong> · café · circular walk · watersports</div></div>
+          <div class="item"><div class="item-label">26.5 km</div><div class="item-content">Siddington</div></div>
+          <div class="item"><div class="item-label">31 km</div><div class="item-content"><strong>Cirencester · Market Square</strong> (FINISH) <span class="tag tag-ok">end</span><div class="item-detail">Corinium Museum · Brewery Arts · Cirencester Park · Diversitea · luggage returned by AV</div></div></div>
+          <div class="item"><div class="item-label">PM</div><div class="item-content">Travel onward to Stroud → Dorchester</div></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="dorset">
+    <div class="section-label">Part 2 · Dorset Coast</div>
+    <div class="phase-header dorset">
+      <div class="phase-icon">🌊</div>
+      <div>
+        <div class="phase-title">Lulworth Cove</div>
+        <div class="phase-dates">May 13 (eve) – May 14 · Staying with Rufus</div>
+      </div>
+    </div>
+
+    <details class="day" data-date="2026-05-14">
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">14</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Thursday · Travel day</div>
+          <div class="day-title">Stroud → Dorchester → Lulworth</div>
+        </div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">Train</div><div class="item-content">Stroud Station → Dorchester · ~3h 30m</div></div>
+          <div class="item"><div class="item-label">Pickup</div><div class="item-content">Rufus from Dorchester station</div></div>
+        </div>
+        <div class="hotel-card">
+          <div class="hotel-name">
+            <span>Rufus Knight Webb · private stay</span>
+            <span class="hotel-price">free</span>
+          </div>
+          <div class="hotel-addr">Weston, Britwell Drive, Lulworth Cove BH20 5RS</div>
+          <div class="hotel-meta">
+            <a href="tel:+447939553032">📞 +44 7939 553032</a>
+            <a href="mailto:rufus@knightwebbgallery.com">✉ Email</a>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="london">
+    <div class="section-label">Part 3 · London</div>
+    <div class="phase-header london">
+      <div class="phase-icon">🏙️</div>
+      <div>
+        <div class="phase-title">London · 4 nights</div>
+        <div class="phase-dates">Thu May 14 – Mon May 18 · Check out 12pm Mon</div>
+      </div>
+    </div>
+
+    <h3>Hotel options (cancel one before travel)</h3>
+    <div class="hotel-option a">
+      <div class="hotel-opt-tag">Option A · Cheaper</div>
+      <div class="hotel-opt-name">The Hoxton, Shoreditch</div>
+      <div class="hotel-opt-detail">📍 81 Great Eastern Street, EC2A 3HU</div>
+      <div class="hotel-opt-detail">Boutique hotel in Shoreditch · ~25 min Tube to Westminster · check-in 2pm</div>
+      <div class="hotel-opt-detail" style="font-family: var(--mono); font-size: 11px; margin-top: 6px;">Conf: 196272821 · Expedia: 72073652996187</div>
+      <div class="hotel-opt-pricing">
+        <div class="hotel-opt-price">£981.90</div>
+        <div class="hotel-opt-price-sub">~$1,300 USD</div>
+      </div>
+    </div>
+    <div class="hotel-option b">
+      <div class="hotel-opt-tag">Option B · Central</div>
+      <div class="hotel-opt-name">Hotel Riu Plaza Westminster</div>
+      <div class="hotel-opt-detail">📍 30 John Islip Street, SW1P 4DD</div>
+      <div class="hotel-opt-detail">~5 min walk to Westminster Abbey · spacious rooms · check-in 3pm</div>
+      <div class="hotel-opt-detail" style="font-family: var(--mono); font-size: 11px; margin-top: 6px;">Conf: 1128147571730765 · Expedia: 72073652936389</div>
+      <div class="hotel-opt-pricing">
+        <div class="hotel-opt-price">$1,612</div>
+        <div class="hotel-opt-price-sub">USD</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 28px;">London itinerary</h3>
+
+    <details class="day" data-date="2026-05-15">
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">15</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Thursday · Arrival</div>
+          <div class="day-title">Travel + first night</div>
+        </div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">AM</div><div class="item-content">Train Dorchester → London Waterloo · ~2h 30m</div></div>
+          <div class="item"><div class="item-label">Mid</div><div class="item-content">Tube/walk to hotel · check in</div></div>
+          <div class="item"><div class="item-label">PM</div><div class="item-content">South Bank walk · Tower Bridge to Tate Modern · ~45 min</div></div>
+          <div class="item"><div class="item-label">Eve</div><div class="item-content">Dinner near hotel</div></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day" data-date="2026-05-16">
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">16</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Friday · Westminster</div>
+          <div class="day-title">Abbey + Churchill + show</div>
+        </div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">9:30am</div><div class="item-content"><strong>Westminster Abbey</strong> · 1.5–2 hrs · book ahead · £29 adult</div></div>
+          <div class="item"><div class="item-label">11:30</div><div class="item-content"><strong>Buckingham Palace</strong> · Changing of the Guard 11am most days</div></div>
+          <div class="item"><div class="item-label">Lunch</div><div class="item-content">Covent Garden · 10 min Tube from Westminster</div></div>
+          <div class="item"><div class="item-label">2:30</div><div class="item-content"><strong>Churchill War Rooms</strong> · 2 hrs · book ahead · £32 adult</div></div>
+          <div class="item"><div class="item-label">Eve</div><div class="item-content">West End show — see <a href="#shows" style="color: var(--accent);">below</a></div></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day" data-date="2026-05-17">
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">17</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Saturday · City</div>
+          <div class="day-title">Museum + markets + Tower</div>
+        </div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">10:00</div><div class="item-content"><strong>British Museum</strong> · 2–3 hrs · free · no booking</div></div>
+          <div class="item"><div class="item-label">Lunch</div><div class="item-content">Borough Market (London Bridge) OR Brick Lane (10 min from Hoxton)</div></div>
+          <div class="item"><div class="item-label">PM</div><div class="item-content">Hop-On Hop-Off bus tour · ~£36 adult · 24h ticket</div></div>
+          <div class="item"><div class="item-label">Late</div><div class="item-content">Tower Bridge walk at golden hour</div></div>
+          <div class="item"><div class="item-label">Eve</div><div class="item-content">Dinner</div></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day" data-date="2026-05-18">
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">18</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Sunday · Last day</div>
+          <div class="day-title">Hyde Park + Notting Hill + tea</div>
+        </div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">AM</div><div class="item-content">Hyde Park / Kensington Gardens walk · ~1.5 hrs</div></div>
+          <div class="item"><div class="item-label">10:30</div><div class="item-content"><strong>Portobello Road Market</strong>, Notting Hill (Sundays only)</div></div>
+          <div class="item"><div class="item-label">2pm</div><div class="item-content">Afternoon tea · book ahead (Brigid Bakery / Fortnum &amp; Mason / hotel)</div></div>
+          <div class="item"><div class="item-label">PM</div><div class="item-content">Trafalgar Square + National Gallery · free, no booking</div></div>
+          <div class="item"><div class="item-label">Eve</div><div class="item-content">Final dinner · pack bags</div></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="day" data-date="2026-05-19">
+      <summary class="day-toggle" style="list-style: none;">
+        <div class="day-num-wrap"><div class="day-num">19</div><div class="day-num-tiny">MAY</div></div>
+        <div class="day-info">
+          <div class="day-date">Monday · Departure</div>
+          <div class="day-title">LHR 12:05pm</div>
+        </div>
+        <div class="day-chevron">▾</div>
+      </summary>
+      <div class="day-body">
+        <div class="items">
+          <div class="item"><div class="item-label">8:30am</div><div class="item-content">Leave hotel for Heathrow · Heathrow Express recommended (15 min from Paddington)</div></div>
+          <div class="item"><div class="item-label">9:00–9:30</div><div class="item-content">Arrive LHR · check in</div></div>
+          <div class="item"><div class="item-label">12:00</div><div class="item-content">Hotel checkout deadline</div></div>
+          <div class="item"><div class="item-label">12:05pm</div><div class="item-content">LHR → YYZ · arrive 2:55pm</div></div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" id="shows">
+    <div class="section-label">West End shows · May 2026</div>
+    <div class="grid-3">
+      <div class="show-card pick">
+        <div class="show-badge">Top Pick</div>
+        <div class="show-type">Musical</div>
+        <h3>Hamilton</h3>
+        <div class="show-meta">Victoria Palace Theatre · from £25</div>
+        <p>Lin-Manuel Miranda's hip-hop musical. If you haven't seen it, this is the one.</p>
+        <a href="https://www.londontheatre.co.uk/shows/hamilton" class="show-link" target="_blank">Book tickets →</a>
+      </div>
+      <div class="show-card pick">
+        <div class="show-badge">New May 2026</div>
+        <div class="show-type">Musical</div>
+        <h3>Beetlejuice</h3>
+        <div class="show-meta">Prince Edward Theatre · from £35</div>
+        <p>Tim Burton's smash Broadway musical makes its West End debut.</p>
+        <a href="https://www.londontheatre.co.uk/shows/beetlejuice" class="show-link" target="_blank">Book tickets →</a>
+      </div>
+      <div class="show-card">
+        <div class="show-type">Musical · Classic</div>
+        <h3>Mamma Mia!</h3>
+        <div class="show-meta">Novello Theatre · from £30</div>
+        <p>The feel-good ABBA musical. Always a brilliant night out.</p>
+        <a href="https://www.londontheatre.co.uk/shows/mamma-mia" class="show-link" target="_blank">Book tickets →</a>
+      </div>
+      <div class="show-card">
+        <div class="show-type">Musical</div>
+        <h3>The Lion King</h3>
+        <div class="show-meta">Lyceum Theatre · from £35</div>
+        <p>Disney's spectacular production · puppetry &amp; music like nothing else.</p>
+        <a href="https://www.londontheatre.co.uk/shows/the-lion-king" class="show-link" target="_blank">Book tickets →</a>
+      </div>
+      <div class="show-card">
+        <div class="show-type">Play · Comedy</div>
+        <h3>Oh, Mary!</h3>
+        <div class="show-meta">Duke of York's · from £30</div>
+        <p>Tony Award-winning dark comedy · irreverent &amp; hilarious.</p>
+        <a href="https://www.londontheatre.co.uk" class="show-link" target="_blank">Book tickets →</a>
+      </div>
+      <div class="show-card">
+        <div class="show-type">Musical</div>
+        <h3>Wicked</h3>
+        <div class="show-meta">Apollo Victoria · from £25</div>
+        <p>Witches of Oz · spellbinding songs &amp; spectacular staging.</p>
+        <a href="https://www.londontheatre.co.uk/shows/wicked" class="show-link" target="_blank">Book tickets →</a>
+      </div>
+    </div>
+    <div class="info-box" style="margin-top: 14px;">
+      Friday/Saturday evenings book up fastest. Book direct via londontheatre.co.uk.
+    </div>
+  </section>
+
+  <section class="section" id="cost">
+    <div class="section-label">Cost tracking · Noah's share</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Status</th><th>CAD</th></tr></thead>
+        <tbody>
+          <tr><td>Adventure Velo cycling tour (50%)</td><td><span class="tag tag-ok">paid</span></td><td class="num">$1,947</td></tr>
+          <tr><td>Flights YYC ↔ YYZ ↔ LHR</td><td><span class="tag tag-ok">paid</span></td><td class="num">$1,300</td></tr>
+          <tr><td>London hotel · Hoxton (£982 ÷ 2)</td><td><span class="tag tag-info">opt A</span></td><td class="num">~$845</td></tr>
+          <tr><td>London hotel · Riu ($1,612 ÷ 2)</td><td><span class="tag tag-info">opt B</span></td><td class="num">~$1,100</td></tr>
+          <tr><td>Cotswolds meals · 4 lunches + 4 dinners</td><td><span class="tag tag-warn">est</span></td><td class="num">~$640</td></tr>
+          <tr><td>London activities · Abbey, Churchill, show, bus, tea</td><td><span class="tag tag-warn">est</span></td><td class="num">~$300</td></tr>
+          <tr><td>UK trains · Stroud, Dorchester, Heathrow</td><td><span class="tag tag-warn">est</span></td><td class="num">~$160</td></tr>
+          <tr><td>eSIM, adapter, misc</td><td><span class="tag tag-warn">est</span></td><td class="num">~$60</td></tr>
+          <tr style="border-top: 2px solid var(--ink); background: var(--paper);">
+            <td><strong>Estimated total (Hoxton)</strong></td>
+            <td></td>
+            <td class="num"><strong>~$5,250</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="todo">
+    <div class="section-label">Pre-trip checklist</div>
+    <p class="section-sub">Tap to check off · saved this session.</p>
+    <div class="check-list">
+      <div class="check-item" data-key="eta"><div class="check-box urgent">!</div>Apply UK ETA — both travelers<span class="check-priority">URGENT</span></div>
+      <div class="check-item" data-key="cancel"><div class="check-box urgent">!</div>Cancel one London hotel<span class="check-priority">URGENT</span></div>
+      <div class="check-item" data-key="abbey"><div class="check-box"></div>Book Westminster Abbey</div>
+      <div class="check-item" data-key="churchill"><div class="check-box"></div>Book Churchill War Rooms</div>
+      <div class="check-item" data-key="show"><div class="check-box"></div>Book West End show</div>
+      <div class="check-item" data-key="train1"><div class="check-box"></div>Book Stroud → Dorchester train</div>
+      <div class="check-item" data-key="train2"><div class="check-box"></div>Book Dorchester → London train</div>
+      <div class="check-item" data-key="hex"><div class="check-box"></div>Book Heathrow Express (45+ days for £10)</div>
+      <div class="check-item" data-key="bus"><div class="check-box"></div>Book Hop-On Hop-Off bus</div>
+      <div class="check-item" data-key="tea"><div class="check-box"></div>Book afternoon tea (Sun May 18)</div>
+      <div class="check-item" data-key="esim"><div class="check-box"></div>Buy eSIM (Holafly / Airalo)</div>
+      <div class="check-item" data-key="adapter"><div class="check-box"></div>Buy UK Type G adapter</div>
+      <div class="check-item" data-key="bank"><div class="check-box"></div>Notify bank/credit card of travel dates</div>
+      <div class="check-item" data-key="insurance"><div class="check-box"></div>Confirm travel insurance coverage</div>
+      <div class="check-item done" data-key="velo"><div class="check-box done">✓</div>Adventure Velo cycling tour booked</div>
+      <div class="check-item done" data-key="flights"><div class="check-box done">✓</div>Flights booked</div>
+      <div class="check-item done" data-key="hotels"><div class="check-box done">✓</div>Hotels booked (×2 — cancel one)</div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="section-label">Contacts</div>
+    <div class="grid-2">
+      <div class="contact-card">
+        <h4>🚴 Adventure Velo<span class="contact-card-when">Tour op</span></h4>
+        <p>5 Orpet Place, Cirencester GL7 1JG · Lauren</p>
+        <div class="contact-actions">
+          <a href="tel:+447555617597" class="contact-btn urgent">📞 Call</a>
+          <a href="mailto:info@adventurevelo.co.uk" class="contact-btn">✉ Email</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h4>🏠 Rufus Knight Webb<span class="contact-card-when">May 13–14</span></h4>
+        <p>Lulworth Cove BH20 5RS</p>
+        <div class="contact-actions">
+          <a href="tel:+447939553032" class="contact-btn urgent">📞 Call</a>
+          <a href="mailto:rufus@knightwebbgallery.com" class="contact-btn">✉ Email</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h4>🏨 The Swan, Bibury<span class="contact-card-when">May 10</span></h4>
+        <p>Bibury GL7 5NW</p>
+        <div class="contact-actions">
+          <a href="tel:+441285740695" class="contact-btn">📞 Call</a>
+          <a href="https://maps.google.com/?q=The+Swan+Hotel+Bibury+GL7+5NW" target="_blank" class="contact-btn">📍 Map</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h4>🏨 The Crown Inn<span class="contact-card-when">May 11</span></h4>
+        <p>Frampton Mansell GL6 8JG</p>
+        <div class="contact-actions">
+          <a href="tel:+441285760601" class="contact-btn">📞 Call</a>
+          <a href="https://maps.google.com/?q=Crown+Inn+Frampton+Mansell+GL6+8JG" target="_blank" class="contact-btn">📍 Map</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h4>🏨 Cat &amp; Custard Pot<span class="contact-card-when">May 12</span></h4>
+        <p>Shipton Moyne GL8 8PN</p>
+        <div class="contact-actions">
+          <a href="tel:+441666880249" class="contact-btn">📞 Call</a>
+          <a href="https://maps.google.com/?q=Cat+and+Custard+Pot+Shipton+Moyne+GL8+8PN" target="_blank" class="contact-btn">📍 Map</a>
+        </div>
+      </div>
+      <div class="contact-card" style="border-color: var(--accent); background: var(--accent-light);">
+        <h4>🚨 UK Emergency</h4>
+        <p>999 emergency · 101 police · 111 NHS</p>
+        <div class="contact-actions">
+          <a href="tel:999" class="contact-btn urgent">📞 999</a>
+          <a href="tel:+442070046000" class="contact-btn">🇨🇦 CA Embassy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tips">
+    <div class="section-label">Practical info</div>
+    <div class="tips-box">
+      <h3>Quick reference</h3>
+      <ul class="tips-list">
+        <li>Plug type: <strong>Type G</strong> (3 flat rectangular pins) · standard travel adapters work.</li>
+        <li>Currency: GBP · £1 ≈ $1.84 CAD (April 2026).</li>
+        <li>Tipping: 10–12.5% at restaurants · check if service charge already included.</li>
+        <li>Tube/bus payment: tap contactless card or Apple/Google Pay · daily fare cap automatic · no Oyster needed.</li>
+        <li>Heathrow zones: Zone 6 · single Piccadilly fare to Zone 1 ~£3–6 contactless.</li>
+        <li>Westminster Abbey £29 · Churchill War Rooms £32 · British Museum &amp; National Gallery free.</li>
+        <li>Helmets provided by Adventure Velo · don't bring your own.</li>
+        <li>Cotswolds hotels: leave bags at reception by 9am for transfer.</li>
+        <li>UK ETA: download "UK ETA" official app · valid 2 years · ~£10pp.</li>
+        <li>May weather: 12–18°C · light showers possible · pack layers + compact umbrella.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>UK Trip · Lisa &amp; Noah · May 7–20, 2026</p>
+  </div>
+
+</div>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const menuClose = document.getElementById('menuClose');
+  const menuOverlay = document.getElementById('menuOverlay');
+  const menuPanel = document.getElementById('menuPanel');
+  function openMenu() {
+    menuOverlay.classList.add('open');
+    menuPanel.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu() {
+    menuOverlay.classList.remove('open');
+    menuPanel.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  menuBtn.addEventListener('click', openMenu);
+  menuClose.addEventListener('click', closeMenu);
+  menuOverlay.addEventListener('click', closeMenu);
+  document.querySelectorAll('.menu-list a').forEach(a => a.addEventListener('click', closeMenu));
+
+  document.querySelectorAll('.check-item').forEach(item => {
+    item.addEventListener('click', () => {
+      const isDone = item.classList.toggle('done');
+      const box = item.querySelector('.check-box');
+      if (isDone) {
+        box.classList.add('done');
+        box.classList.remove('urgent');
+        box.textContent = '✓';
+      } else {
+        box.classList.remove('done');
+        box.textContent = '';
+      }
+    });
+  });
+
+  const scrollTop = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) scrollTop.classList.add('visible');
+    else scrollTop.classList.remove('visible');
+  });
+  scrollTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
